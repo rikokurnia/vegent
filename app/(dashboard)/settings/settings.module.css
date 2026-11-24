@@ -1,0 +1,111 @@
+.page { max-width: 1160px; margin-inline: auto; }
+
+.header { margin: 0 0 var(--dashboard-gap); }
+.header h1 { margin: 0; font-size: var(--dashboard-title); font-weight: 720; line-height: 1.05; letter-spacing: -.055em; }
+.header p { margin: 6px 0 0; color: var(--dashboard-heading-ink); font-size: 0.875rem; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--dashboard-gap); }
+
+.card, .networkCard {
+  min-width: 0;
+  padding: var(--dashboard-panel-pad);
+  border-radius: var(--radius-card);
+  box-shadow: 0 6px 20px #273b7620;
+}
+
+.card { background: linear-gradient(155deg, #f8faff, var(--surface)); border: 1px solid #fbfcff; }
+.card header, .networkCard header { display: flex; align-items: center; gap: 10px; }
+.card header svg { color: var(--veg-cobalt); }
+.card h2, .networkCard h2 { margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 700; letter-spacing: -.04em; }
+
+.networkCard {
+  color: #f5f8ff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 100% 0, #4269d4, transparent 68%), linear-gradient(130deg, #1b3897, #101f53);
+}
+
+.networkCard::before {
+  position: absolute;
+  z-index: -1;
+  inset: -85% -28% 18% 21%;
+  content: "";
+  border-radius: 50%;
+  border: 1px solid #c2d3ff50;
+  box-shadow: 0 0 0 12px #8eaaff1c, 0 0 0 27px #8eaaff18;
+  transform: rotate(-23deg);
+}
+
+.networks { display: grid; gap: 12px; margin: 18px 0 0; }
+.networks > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 11px 13px;
+  border: 1px solid #b4c6ff50;
+  border-radius: 15px;
+  background: #071a503b;
+}
+.networks dt { color: #dce5ff; font-size: 12px; }
+.networks dd { grid-column: 1; grid-row: 2; margin: 0; font-size: clamp(14px, 1.2vw, 18px); font-weight: 660; }
+.networks span { grid-column: 2; grid-row: 1 / span 2; border-radius: 999px; background: #e1ebff22; padding: 5px 9px; font-size: 12px; }
+
+.description, .feedback { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 13px 0; }
+.address { display: flex; align-items: center; gap: 8px; min-height: 57px; padding: 7px 9px 7px 13px; border: 1px solid var(--line); border-radius: 14px; background: #eaf0fc; }
+.address code, .address span { flex: 1; overflow-wrap: anywhere; font-size: 13px; }
+.address button { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 10px; color: var(--veg-cobalt); background: #f9fbff; cursor: pointer; }
+
+.preferenceCard { grid-column: 1 / -1; }
+.preferenceCard form { margin-top: 10px; }
+.preference {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.preference > svg { color: var(--veg-cobalt); }
+.preference strong, .preference small { display: block; }
+.preference strong { font-size: 14px; }
+.preference small { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+
+.preference input {
+  appearance: none;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  padding: 3px;
+  border-radius: 999px;
+  background: #6f7c97;
+  cursor: pointer;
+}
+.preference input::before { content: ""; display: block; width: 22px; height: 22px; border-radius: 50%; background: #fff; }
+.preference input:checked { background: var(--accent); }
+.preference input:checked::before { transform: translateX(20px); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 18px; }
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.actions button:hover { background: var(--accent-hover); }
+.actions p { margin: 0; color: var(--muted); font-size: 13px; }
+.actions p:empty, .feedback:empty { display: none; }
+
+@media (max-width: 850px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 460" role="img" aria-labelledby="title">
+  <title id="title">Three accepted charge paths converging into one payment</title>
+  <defs>
+    <linearGradient id="left" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#4479dd"/>
+      <stop offset=".42" stop-color="#d7e5fc"/>
+      <stop offset=".68" stop-color="#92b1ed"/>
+      <stop offset="1" stop-color="#164de3"/>
+    </linearGradient>
+    <linearGradient id="center" x1="1" x2=".18" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#afc8fc"/>
+      <stop offset=".38" stop-color="#d9e6fc"/>
+      <stop offset=".65" stop-color="#7197ed"/>
+      <stop offset="1" stop-color="#275ee2"/>
+    </linearGradient>
+    <linearGradient id="right" x1=".8" x2=".1" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#477de8"/>
+      <stop offset=".43" stop-color="#dce8ff"/>
+      <stop offset=".69" stop-color="#9ab9f7"/>
+      <stop offset="1" stop-color="#205df0"/>
+    </linearGradient>
+    <linearGradient id="tail">
+      <stop stop-color="#143de4"/>
+      <stop offset=".5" stop-color="#437df9"/>
+      <stop offset="1" stop-color="#143cc9"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="1" y2="1">
+      <stop stop-color="#a9c5f8" stop-opacity=".35"/>
+      <stop offset=".55" stop-color="#4e85f4"/>
+      <stop offset="1" stop-color="#1f55e2"/>
+    </linearGradient>
+    <style>
+      @media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
+    </style>
+  </defs>
+  <path fill="url(#right)" d="M675 12 C678 90 733 119 707 179 C676 257 533 268 471 335 C450 358 440 380 440 403 C423 365 450 325 491 295 C551 250 633 231 661 177 C689 123 676 75 675 12Z"/>
+  <path fill="url(#center)" d="M470 112 C479 170 481 194 445 213 C410 233 365 251 372 286 C378 318 421 346 439 395 C417 348 371 323 354 286 C335 241 381 216 419 197 C463 175 469 153 470 112Z"/>
+  <path fill="url(#left)" d="M146 82 C117 149 114 180 169 222 C218 261 321 288 385 338 C409 357 429 379 440 403 C414 365 387 346 357 327 C292 287 196 270 140 227 C86 185 101 145 146 82Z"/>
+  <path fill="none" stroke="url(#rim)" stroke-width="1.5" d="M146 82 C101 145 86 185 140 227 C196 270 292 287 357 327 C387 346 414 365 440 403 M470 112 C481 194 481 194 445 213 C410 233 365 251 372 286 M675 12 C678 90 733 119 707 179 C676 257 533 268 471 335 C450 358 440 380 440 403"/>
+  <path fill="url(#tail)" d="M432 385 C443 400 449 427 467 460 H453 C444 445 436 416 432 385Z"/>
+  <g fill="none" stroke="#f4f8ff" stroke-width="1.35" stroke-opacity=".8" stroke-dasharray="4 7" stroke-linecap="round">
+    <path id="left-track" d="M145 86 C112 147 107 181 157 222 C218 269 312 285 373 333 C408 359 429 379 440 401"/>
+    <path id="center-track" d="M470 117 C477 166 466 191 432 208 C395 228 356 249 363 283 C371 319 424 350 440 401"/>
+    <path id="right-track" d="M676 17 C679 89 712 118 685 180 C651 248 544 263 483 318 C452 345 434 376 440 401"/>
+  </g>
+  <g class="pulse" fill="#fff" stroke="#8cb8ff" stroke-width="1.5">
+    <circle r="3"><animateMotion dur="4.6s" repeatCount="indefinite" begin="-2.4s" path="M145 86 C112 147 107 181 157 222 C218 269 312 285 373 333 C408 359 429 379 440 401"/></circle>
+    <circle r="2.6"><animateMotion dur="4.6s" repeatCount="indefinite" begin="-1.5s" path="M470 117 C477 166 466 191 432 208 C395 228 356 249 363 283 C371 319 424 350 440 401"/></circle>
+    <circle r="3.4"><animateMotion dur="4.6s" repeatCount="indefinite" begin="-3.3s" path="M676 17 C679 89 712 118 685 180 C651 248 544 263 483 318 C452 345 434 376 440 401"/></circle>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", Arial, sans-serif;
+  --color-veg-background: #f4f6fa;
+  --color-veg-cobalt: #234aa6;
+  --color-veg-navy: #0a1a4a;
+}
+
+body {
+  font-family: var(--font-sans);
+}
