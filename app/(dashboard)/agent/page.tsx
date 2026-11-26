@@ -14,7 +14,7 @@ export default async function AgentPage({
     <AgentWorkspace
       key={preview === "settlement" ? "preview" : "live"}
       previewSettlement={preview === "settlement"}
-      endpoint={process.env.VEGENT_AGENT_API}
+      endpoint={process.env.VEGENT_AGENT_API || "/api/agent"}
     />
   );
 }

@@ -5,7 +5,13 @@ import { useState, type FormEvent } from "react";
 import { saveDashboardPreferences, useDashboardPreferences } from "@/components/dashboard/preferences";
 import styles from "./settings.module.css";
 
-export function DashboardSettings({ wallet }: { wallet?: string }) {
+export function DashboardSettings({
+  wallet,
+  hspStatusMessage,
+}: {
+  wallet?: string;
+  hspStatusMessage?: string;
+}) {
   const preferences = useDashboardPreferences();
   const [draft, setDraft] = useState<Partial<typeof preferences>>({});
   const [saveStatus, setSaveStatus] = useState("");
@@ -54,8 +60,13 @@ export function DashboardSettings({ wallet }: { wallet?: string }) {
             {wallet ? <code>{wallet}</code> : <span>Wallet address unavailable</span>}
             {wallet && <button type="button" aria-label="Copy wallet address" onClick={copyWallet}><Copy size={17} aria-hidden="true" /></button>}
           </div>
-          {wallet ? <p className={styles.feedback} role="status">{copyStatus}</p> :
-            <p className={styles.feedback}>The address will appear when the payment wallet is configured.</p>}
+          {wallet ? (
+            <p className={styles.feedback} role="status">
+              {copyStatus || hspStatusMessage || ""}
+            </p>
+          ) : (
+            <p className={styles.feedback}>The address will appear when the payment wallet is configured.</p>
+          )}
         </section>
         <section className={`${styles.card} ${styles.preferenceCard}`} aria-labelledby="dashboard-preferences">
           <header><Radio aria-hidden="true" size={23} /><h2 id="dashboard-preferences">Dashboard preferences</h2></header>

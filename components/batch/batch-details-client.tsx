@@ -13,21 +13,21 @@ import {
   X,
 } from "lucide-react";
 import {
-  type BatchAuditRecord,
   formatShortHash,
   formatUsd,
 } from "@/lib/batch-data";
+import type { ExtendedBatchRecord } from "@/lib/vegent/types";
 import { VegentWingMark } from "./batch-decor";
 import styles from "./batch.module.css";
 
 type ReceiptFilter = "all" | "rejected";
 
 interface BatchDetailsClientProps {
-  initialBatch: BatchAuditRecord;
+  initialBatch: ExtendedBatchRecord;
 }
 
 export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
-  const [batch, setBatch] = useState<BatchAuditRecord>(initialBatch);
+  const [batch, setBatch] = useState<ExtendedBatchRecord>(initialBatch);
   const [liveMode, setLiveMode] = useState(true);
   const [filter, setFilter] = useState<ReceiptFilter>("all");
   const [isRunning, setIsRunning] = useState(false);
@@ -50,29 +50,33 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
       ? batch.receipts.filter((r) => r.verdict === "rejected")
       : batch.receipts;
 
-  function handleRunDisputedBatch() {
+  async function handleRunDisputedBatch() {
     if (isRunning) return;
     setIsRunning(true);
     setAnnouncement(`Running deterministic audit for ${batch.providerName} batch ${batch.id}.`);
 
-    window.setTimeout(() => {
-      setBatch((prev) => ({
-        ...prev,
-        hspSettlement: "settled",
-        hspFlowId: prev.hspFlowId ?? "hsp_qa_9f41c82e",
-        hskMainnetRecord: "settled",
-        hskTxHash:
-          prev.hskTxHash ?? "0x74a9f2d80c14b59e83a1d7c49022e84b11c03e1b",
-      }));
-      setIsRunning(false);
+    try {
+      const response = await fetch(`/api/batches/${encodeURIComponent(batch.id)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ liveMode }),
+        cache: "no-store",
+      });
+      if (!response.ok) throw new Error();
+      const updated = (await response.json()) as ExtendedBatchRecord;
+      setBatch(updated);
       setAnnouncement(
-        `Disputed batch audited: ${acceptedCount} calls accepted (${batch.netPayableUsdc.toFixed(
+        `Disputed batch audited: ${acceptedCount} calls accepted (${updated.netPayableUsdc.toFixed(
           2
-        )} USDC settled via HSP), ${rejectedCount} bad charges rejected (${batch.savedUsdc.toFixed(
+        )} USDC settled via HSP), ${rejectedCount} bad charges rejected (${updated.savedUsdc.toFixed(
           2
         )} USDC saved).`
       );
-    }, 320);
+    } catch {
+      setAnnouncement("Failed to execute batch audit. Check server logs.");
+    } finally {
+      setIsRunning(false);
+    }
   }
 
   function handleResetDemoBatch() {
@@ -97,8 +101,7 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
     tabRefs.current[nextIndex]?.focus();
   }
 
-  const isSettledNow =
-    batch.hspSettlement === "settled" && batch.hskMainnetRecord === "settled";
+  const isSettledNow = batch.hspSettlement === "settled";
   const wasMutatedFromInitial =
     initialBatch.hspSettlement === "pending" && isSettledNow;
 
@@ -159,7 +162,11 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
         <div className={styles.auditNoticeBanner} role="status">
           <span>
             Deterministic audit complete ({liveMode ? "Live HSP QA" : "Replay mode"}):{" "}
-            {rejectedCount} anomalies rejected, {batch.netPayableUsdc.toFixed(2)} USDC settled in 1 HSP tx.
+            {rejectedCount} anomalies rejected, {batch.netPayableUsdc.toFixed(2)} USDC processed.
+            {batch.hspStatus === "ip_allowlist_pending"
+              ? " HSP QA MCP returned HTTP 403 (pending IP allowlist); EIP-3009 signed locally."
+              : ""}
+            {batch.hskStatusNote ? ` ${batch.hskStatusNote}` : ""}
           </span>
           <button
             type="button"

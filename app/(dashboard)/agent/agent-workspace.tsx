@@ -50,7 +50,7 @@ const sampleExchange: Exchange = {
   preview: true,
 };
 
-function WalletCard({ endpoint }: { endpoint?: string }) {
+function WalletCard({ endpoint, refreshKey }: { endpoint?: string; refreshKey: number }) {
   const [wallet, setWallet] = useState<Wallet | null>(endpoint ? null : previewWallet);
   const [unavailable, setUnavailable] = useState(false);
 
@@ -68,6 +68,7 @@ function WalletCard({ endpoint }: { endpoint?: string }) {
           (value) => typeof value === "string" && /^\d+(?:\.\d+)?$/.test(value),
         )) throw new Error();
         setWallet(data as Wallet);
+        setUnavailable(false);
       } catch {
         if (!controller.signal.aborted) setUnavailable(true);
       }
@@ -75,7 +76,7 @@ function WalletCard({ endpoint }: { endpoint?: string }) {
 
     void load();
     return () => controller.abort();
-  }, [endpoint]);
+  }, [endpoint, refreshKey]);
 
   return (
     <section className={styles.wallet} aria-labelledby="wallet-heading">
@@ -116,6 +117,7 @@ export function AgentWorkspace({
   const [draft, setDraft] = useState("");
   const [exchanges, setExchanges] = useState<Exchange[]>(previewSettlement ? [sampleExchange] : []);
   const [pending, setPending] = useState(false);
+  const [walletRefreshKey, setWalletRefreshKey] = useState(0);
   const busy = useRef(false);
   const transcript = useRef<HTMLDivElement>(null);
   const { title, description, icon: ProviderIcon } = providers[provider];
@@ -155,8 +157,11 @@ export function AgentWorkspace({
       if (!response.ok) throw new Error("Agent request failed.");
       const reply = readReply(await response.json());
       updateExchange({ reply });
-      if (reply.kind === "settled" && settlementNotices) {
-        setNotice(`Payment settled · ${reply.settlement.paid} USDC`);
+      if (reply.kind === "settled") {
+        setWalletRefreshKey((k) => k + 1);
+        if (settlementNotices) {
+          setNotice(`Payment settled · ${reply.settlement.paid} USDC`);
+        }
       }
     } catch {
       updateExchange({
@@ -184,7 +189,7 @@ export function AgentWorkspace({
     <div className={styles.agent}>
       <h1>Agent</h1>
       <div className={styles.workspace}>
-        <WalletCard endpoint={endpoint} />
+        <WalletCard endpoint={endpoint} refreshKey={walletRefreshKey} />
         <section className={styles.chat} aria-label="Agent chat">
           <header className={styles.chatHeader}>
             <p className={styles.chatTitle}>{title}</p>
