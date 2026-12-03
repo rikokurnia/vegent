@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { verifyBatchHashesOnChain } from "@/lib/vegent/ledger-client";
-import { isHskTransactionHash } from "@/lib/batch-data";
+import { isEvmTransactionHash } from "@/lib/batch-data";
 import { readStore } from "@/lib/vegent/store";
 
 export const dynamic = "force-dynamic";
 
 async function verifyIdempotency() {
   const store = await readStore();
-  const settledIds = store.history.filter((item) => isHskTransactionHash(item.hskTxHash)).map((item) => item.batchId);
+  const settledIds = store.history.filter((item) => isEvmTransactionHash(item.hskTxHash)).map((item) => item.batchId);
   const uniqueCount = new Set(settledIds).size;
   const localDuplicates = settledIds.length - uniqueCount;
 

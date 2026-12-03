@@ -63,16 +63,18 @@ Built for **Track 2 — Agent Payments & A2A Settlement** at [HashKey Chain Seou
 | HSP payment | A final payment status for the actual flow ID in HSP QA. A signed mandate, submitted order, or UI label is insufficient. |
 | HSK ledger | A successful transaction on [HSK Blockscout](https://hsk.blockscout.com/) for **HashKey Chain Mainnet, chain ID 177**, with a `BatchSettled` event matching the batch hash. An RPC connection or computed hash is insufficient. |
 
-### Verified On-Chain & HSP Proof
+### On-chain receipts and HSP references
 
 | Proof item | Reference & link |
 | --- | --- |
 | Live App | [https://vegent.vercel.app](https://vegent.vercel.app) |
 | HSK Mainnet Contract (`VegentBatchLedger`, Chain ID 177) | [`0x754105D9F110C0C75e8e3A8eaE37883282BC693E`](https://hsk.blockscout.com/address/0x754105D9F110C0C75e8e3A8eaE37883282BC693E) (Verified on Blockscout) |
 | Contract Deploy Tx (Chain ID 177) | [`0x6236f2041379e20b5fb823a0ed1b9b6fe9e996a7021f5df9fa7d4cdf16f3296d`](https://hsk.blockscout.com/tx/0x6236f2041379e20b5fb823a0ed1b9b6fe9e996a7021f5df9fa7d4cdf16f3296d) |
-| Live Settlement (`marketdata-batch-039`) — HSP QA `flow_id` | [`938671c1-cd8a-4a2f-9117-521bf47ab595`](https://merchant-qa.hashkeymerchant.com/checkout/938671c1-cd8a-4a2f-9117-521bf47ab595) (`attribution_verified: true`) |
-| Live Settlement (`marketdata-batch-039`) — HSP Sepolia Tx | [`0x22d0d21f359c978009e6fe42ad74da7ab836f9093d70ecbdac0b4b5a683f6620`](https://sepolia.etherscan.io/tx/0x22d0d21f359c978009e6fe42ad74da7ab836f9093d70ecbdac0b4b5a683f6620) |
-| Live Settlement (`marketdata-batch-039`) — HSK Mainnet Settlement Tx | [`0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539`](https://hsk.blockscout.com/tx/0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539) |
+| HSP QA order (`marketdata-batch-039`) | [`938671c1-cd8a-4a2f-9117-521bf47ab595`](https://merchant-qa.hashkeymerchant.com/checkout/938671c1-cd8a-4a2f-9117-521bf47ab595) |
+| Sepolia transfer (`marketdata-batch-039`) | [`0x22d0d21f359c978009e6fe42ad74da7ab836f9093d70ecbdac0b4b5a683f6620`](https://sepolia.etherscan.io/tx/0x22d0d21f359c978009e6fe42ad74da7ab836f9093d70ecbdac0b4b5a683f6620) |
+| HSK Mainnet ledger record (`marketdata-batch-039`) | [`0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539`](https://hsk.blockscout.com/tx/0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539) |
+
+The Sepolia receipt succeeded and its payer and recipient match the HSK ledger event. The transfer is **0.100031 USDC**, while the HSK ledger records **0.100000 USDC**. The saved HSP gateway status was `payment-submitted`. Payment confirmation and the explanation for the amount difference remain open.
 
 ## Technical architecture
 

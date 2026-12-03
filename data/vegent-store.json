@@ -811,7 +811,8 @@
       "hspReceiptUrl": "https://merchant-qa.hashkeymerchant.com/checkout/938671c1-cd8a-4a2f-9117-521bf47ab595",
       "hskTxHash": "0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539",
       "hskStatus": "recorded_onchain",
-      "hskStatusNote": "Recorded on HSK Mainnet (0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539)."
+      "hskStatusNote": "Recorded on HSK Mainnet (0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539).",
+      "hspSepoliaTxHash": "0x22d0d21f359c978009e6fe42ad74da7ab836f9093d70ecbdac0b4b5a683f6620"
     }
   },
   "history": [

@@ -17,7 +17,7 @@ import {
 import {
   BATCH_OVERVIEW_METRICS,
   formatShortHash,
-  isHskTransactionHash,
+  isEvmTransactionHash,
   PROVIDER_AGENTS,
   SETTLEMENT_DATE_RANGES,
   SETTLEMENT_HISTORY,
@@ -451,7 +451,7 @@ export function BatchOverviewClient({ initialData }: { initialData?: BatchOvervi
                             {row.savedUsdc.toFixed(2)} USDC
                           </td>
                           <td data-label="HSK Mainnet Tx">
-                            {isHskTransactionHash(row.hskTxHash) ? <a
+                            {isEvmTransactionHash(row.hskTxHash) ? <a
                               href={`https://hsk.blockscout.com/tx/${row.hskTxHash}`}
                               target="_blank"
                               rel="noreferrer"

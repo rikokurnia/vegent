@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import {
   formatShortHash,
-  isHskTransactionHash,
+  isEvmTransactionHash,
   formatUsd,
 } from "@/lib/batch-data";
 import { proofLink } from "@/app/(dashboard)/agent/agent-data";
@@ -391,6 +391,16 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
               ) : batch.hspFlowId && (
                 <span className={`${styles.monoCell} ${styles.flowIdText}`}>{batch.hspFlowId}</span>
               )}
+              {isEvmTransactionHash(batch.hspSepoliaTxHash) && (
+                <a
+                  href={`https://sepolia.etherscan.io/tx/${batch.hspSepoliaTxHash}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={styles.explorerLink}
+                >
+                  Sepolia transaction <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              )}
             </div>
 
             <span className={styles.settlementDivider} aria-hidden="true" />
@@ -402,9 +412,9 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
                 <>
                   <span className={styles.statusSettledPill}>
                     <Check size={12} strokeWidth={2.7} aria-hidden="true" />
-                    {isHskTransactionHash(batch.hskTxHash) ? "Recorded" : "Sample record"}
+                    {isEvmTransactionHash(batch.hskTxHash) ? "Recorded" : "Sample record"}
                   </span>
-                  {isHskTransactionHash(batch.hskTxHash) && (
+                  {isEvmTransactionHash(batch.hskTxHash) && (
                     <a
                       href={`https://hsk.blockscout.com/tx/${batch.hskTxHash}`}
                       target="_blank"

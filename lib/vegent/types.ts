@@ -83,6 +83,7 @@ export interface ExtendedBatchRecord extends BatchAuditRecord {
   hspStatus?: HspSettlementStatus;
   hspStatusNote?: string;
   hspReceiptUrl?: string;
+  hspSepoliaTxHash?: `0x${string}`;
   hskStatus?: HskLedgerStatus;
   hskStatusNote?: string;
 }

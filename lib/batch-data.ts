@@ -386,6 +386,6 @@ export function formatUsd(amount: number): string {
   return `$${amount.toFixed(2)}`;
 }
 
-export function isHskTransactionHash(value?: string): value is `0x${string}` {
+export function isEvmTransactionHash(value?: string): value is `0x${string}` {
   return typeof value === "string" && /^0x[\da-f]{64}$/i.test(value);
 }
