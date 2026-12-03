@@ -1,3 +1,5 @@
+import { readBatchSnapshot, type BatchSnapshot } from "@/lib/vegent/batch-snapshot";
+
 export type Provider = "marketdata" | "web-research";
 
 export type Policy = {
@@ -59,8 +61,8 @@ export type Settlement = {
 
 export type Reply =
   | { kind: "message"; text: string; output?: string }
-  | { kind: "held"; text: string; output?: string; batchId: string }
-  | { kind: "settled"; text: string; output?: string; settlement: Settlement };
+  | { kind: "held"; text: string; output?: string; batchId: string; audit?: BatchSnapshot }
+  | { kind: "settled"; text: string; output?: string; settlement: Settlement; audit?: BatchSnapshot };
 
 export const previewReply: Extract<Reply, { kind: "settled" }> = {
   kind: "settled",
@@ -103,7 +105,10 @@ export function readReply(value: unknown): Reply {
   if (reply && typeof reply.text === "string" && (reply.output === undefined || typeof reply.output === "string")) {
     if (reply.kind === "message") return { kind: "message", text: reply.text, output: reply.output };
     if (reply.kind === "held" && isBatchId(reply.batchId)) {
-      return { kind: "held", text: reply.text, output: reply.output, batchId: reply.batchId };
+      return {
+        kind: "held", text: reply.text, output: reply.output, batchId: reply.batchId,
+        audit: readBatchSnapshot(reply.audit, reply.batchId),
+      };
     }
     if (reply.kind === "settled") {
       const result = reply.settlement;
@@ -113,7 +118,10 @@ export function readReply(value: unknown): Reply {
         Number.isSafeInteger(result.accepted) && result.accepted >= 0 &&
         Number.isSafeInteger(result.rejected) && result.rejected >= 0
       ) {
-        return { kind: "settled", text: reply.text, output: reply.output, settlement: result };
+        return {
+          kind: "settled", text: reply.text, output: reply.output, settlement: result,
+          audit: readBatchSnapshot(reply.audit, result.batchId),
+        };
       }
     }
   }

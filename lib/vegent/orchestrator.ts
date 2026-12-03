@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { Policy, Provider, Reply } from "@/app/(dashboard)/agent/agent-data";
+import { snapshotBatch } from "./batch-snapshot";
 import { auditBatchCalls } from "./auditor";
 import { getAgentSigner, PROVIDER_SELLERS } from "./config";
 import { executeHspSettlement } from "./hsp-client";
@@ -109,6 +110,7 @@ function buildSettlementReply(batch: ExtendedBatchRecord, acceptedCount: number,
     return {
       kind: "held",
       batchId: batch.id,
+      audit: snapshotBatch(batch),
       output: batch.outputSummary,
       text: batch.hspStatusNote ?? "This batch has not settled yet.",
     };
@@ -131,6 +133,7 @@ function buildSettlementReply(batch: ExtendedBatchRecord, acceptedCount: number,
     kind: "settled",
     text,
     output: batch.outputSummary,
+    audit: snapshotBatch(batch),
     settlement: {
       batchId: batch.id,
       billed: batch.billedUsdc.toFixed(2),
@@ -188,7 +191,7 @@ export async function handleAgentChatTurn(params: {
   const audit = auditBatchCalls(providerResponse.calls, params.policy);
   const timeMeta = formatUtcPlus7Label();
 
-  const batchId = await mutateStore((store) => {
+  const batch = await mutateStore((store) => {
     store.batchCounter += 1;
     const seq = String(store.batchCounter).padStart(3, "0");
     const prefix = params.provider === "marketdata" ? "marketdata-batch" : "research-batch";
@@ -217,24 +220,24 @@ export async function handleAgentChatTurn(params: {
 
     store.batches[id] = record;
     store.lastPolicy = params.policy;
-    return id;
+    return record;
   });
 
   if (audit.shouldHold) {
     const reasonText = audit.holdReasons.join(" ");
     return {
       kind: "held",
-      batchId,
+      batchId: batch.id,
+      audit: snapshotBatch(batch),
       output: providerResponse.liveSummary,
-      text: `Batch ${batchId} held for approval (${audit.acceptedCount} accepted, ${audit.rejectedCount} rejected · $${audit.savedUsdc.toFixed(
+      text: `Batch ${batch.id} held for approval (${audit.acceptedCount} accepted, ${audit.rejectedCount} rejected · $${audit.savedUsdc.toFixed(
         2
       )} blocked). ${reasonText}`,
     };
   }
 
-  const stored = await mutateStore((store) => store.batches[batchId]);
   const settled = await settleAuditedBatch({
-    batch: stored,
+    batch,
     sellerAddress: providerResponse.sellerAddress,
   });
 

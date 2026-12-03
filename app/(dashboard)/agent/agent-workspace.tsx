@@ -6,6 +6,7 @@ import {
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useDashboardPreferences } from "@/components/dashboard/preferences";
+import { saveBatchSnapshot } from "@/lib/vegent/batch-snapshot";
 import { VegentMark } from "@/components/dashboard/vegent-mark";
 import {
   batchPath, defaultPolicy, previewReply, previewWallet, readReply,
@@ -156,6 +157,7 @@ export function AgentWorkspace({
       });
       if (!response.ok) throw new Error("Agent request failed.");
       const reply = readReply(await response.json());
+      if (reply.kind !== "message" && reply.audit) saveBatchSnapshot(reply.audit);
       updateExchange({ reply });
       if (reply.kind === "settled") {
         setWalletRefreshKey((k) => k + 1);
@@ -248,7 +250,7 @@ export function AgentWorkspace({
                             <p>{reply.text}</p>
                             {reply.output && <p className={styles.output}>{reply.output}</p>}
                             {reply.kind === "settled" && <SettlementCard result={reply.settlement} preview={preview} />}
-                            {reply.kind === "held" && <Link className={styles.reviewLink} href={batchPath(reply.batchId)}>Review batch for approval</Link>}
+                            {reply.kind === "held" && <Link className={styles.reviewLink} href={batchPath(reply.batchId)}>Review batch</Link>}
                             {!endpoint && !preview && reply.kind === "message" && (
                               <Link className={styles.reviewLink} href="/agent?preview=settlement">Preview a settlement</Link>
                             )}

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BatchRecovery } from "@/components/batch/batch-recovery";
+import { isRuntimeBatchId } from "@/lib/vegent/batch-snapshot";
 import { BatchDetailsClient } from "@/components/batch/batch-details-client";
 import { getBatchRecord } from "@/lib/vegent/store";
 
@@ -15,7 +17,7 @@ export async function generateMetadata({
   const { id } = await params;
   const batch = await getBatchRecord(id);
   if (!batch) {
-    return { title: "Batch not found" };
+    return { title: isRuntimeBatchId(id) ? "Batch details" : "Batch not found" };
   }
   return {
     title: `${batch.providerName} · Batch details`,
@@ -28,6 +30,7 @@ export default async function BatchDetailsPage({ params }: BatchDetailsPageProps
   const batch = await getBatchRecord(id);
 
   if (!batch) {
+    if (isRuntimeBatchId(id)) return <BatchRecovery key={id} batchId={id} />;
     notFound();
   }
 

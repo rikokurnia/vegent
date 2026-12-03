@@ -26,9 +26,10 @@ type ReceiptFilter = "all" | "rejected";
 
 interface BatchDetailsClientProps {
   initialBatch: ExtendedBatchRecord;
+  readOnly?: boolean;
 }
 
-export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
+export function BatchDetailsClient({ initialBatch, readOnly = false }: BatchDetailsClientProps) {
   const [batch, setBatch] = useState<ExtendedBatchRecord>(initialBatch);
   const [liveMode, setLiveMode] = useState(true);
   const [auditMessage, setAuditMessage] = useState("");
@@ -55,7 +56,7 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
       : batch.receipts;
 
   async function handleRunDisputedBatch() {
-    if (isRunning) return;
+    if (readOnly || isRunning) return;
     setIsRunning(true);
     setAnnouncement(`Running deterministic audit for ${batch.providerName} batch ${batch.id}.`);
 
@@ -66,6 +67,10 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
         body: JSON.stringify({ liveMode }),
         cache: "no-store",
       });
+      if (response.status === 404) {
+        setAuditMessage("The server no longer has this batch. You can still review its receipts here.");
+        return;
+      }
       if (!response.ok) throw new Error();
       const updated = (await response.json()) as ExtendedBatchRecord;
       setBatch(updated);
@@ -125,7 +130,7 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
         <div className={styles.detailsHeaderRow}>
           <h1 className={styles.pageTitle}>Batch details</h1>
 
-          <div className={styles.detailsHeaderActions}>
+          {!readOnly && <div className={styles.detailsHeaderActions}>
             <div className={styles.liveToggleWrap}>
               <span id={liveLabelId} className={styles.liveToggleLabel}>
                 Live mode
@@ -157,9 +162,15 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
               <Play size={14} fill="currentColor" strokeWidth={2} aria-hidden="true" />
               {isRunning ? "Auditing batch…" : "Run Disputed Batch"}
             </button>
-          </div>
+          </div>}
         </div>
       </header>
+
+      {readOnly && (
+        <p className={styles.auditNoticeBanner} role="status">
+          Showing receipts from this browser tab. The server record is unavailable, so settlement controls and proof status are hidden.
+        </p>
+      )}
 
       {auditMessage && (
         <div className={styles.auditNoticeBanner} role="status">
@@ -377,7 +388,7 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
             </div>
           </div>
 
-          <div className={styles.settlementFooter}>
+          {!readOnly && <div className={styles.settlementFooter}>
             <div className={styles.settlementItem}>
               <Layers3 size={18} strokeWidth={1.9} color="#3a4b73" aria-hidden="true" />
               <span className={styles.settlementLabel}>HSP QA settlement</span>
@@ -430,7 +441,7 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
                 <span className={styles.statusPendingPill}>Pending</span>
               )}
             </div>
-          </div>
+          </div>}
         </div>
       </section>
     </div>
