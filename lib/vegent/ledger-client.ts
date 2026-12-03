@@ -106,12 +106,15 @@ export async function recordBatchOnHskMainnet(params: {
       ],
     });
 
-    await publicClient.waitForTransactionReceipt({ hash: txHash, timeout: 20_000 });
+    const receipt = await publicClient.waitForTransactionReceipt({ hash: txHash, timeout: 20_000 });
+    if (receipt.status !== "success") {
+      throw new Error("The HSK ledger transaction reverted.");
+    }
 
     return {
       status: "recorded_onchain",
       chainId,
-      blockNumber: blockNumber.toString(),
+      blockNumber: receipt.blockNumber.toString(),
       batchHash,
       contractAddress,
       txHash,
@@ -134,10 +137,12 @@ export async function verifyBatchHashesOnChain(batchIds: string[]): Promise<{
   blockNumber?: string;
   contractAddress?: `0x${string}`;
   onChainChecked: number;
+  onChainRecorded: number;
   duplicateCloses: number;
   rpcReachable: boolean;
 }> {
-  const contractAddress = getLedgerContractAddress();
+  // The public deployment is safe to read without configuring a payment signer.
+  const contractAddress = getLedgerContractAddress() ?? "0x754105d9f110c0c75e8e3a8eae37883282bc693e";
   const publicClient = getPublicClient();
 
   try {
@@ -146,9 +151,7 @@ export async function verifyBatchHashesOnChain(batchIds: string[]): Promise<{
       publicClient.getBlockNumber(),
     ]);
 
-    let onChainChecked = 0;
-    if (contractAddress) {
-      const checks = await Promise.all(
+    const checks = await Promise.all(
         batchIds.slice(0, 20).map((id) =>
           publicClient.readContract({
             address: contractAddress,
@@ -157,15 +160,14 @@ export async function verifyBatchHashesOnChain(batchIds: string[]): Promise<{
             args: [computeBatchHash(id)],
           })
         )
-      );
-      onChainChecked = checks.length;
-    }
+    );
 
     return {
       chainId,
       blockNumber: blockNumber.toString(),
       contractAddress,
-      onChainChecked,
+      onChainChecked: checks.length,
+      onChainRecorded: checks.filter(Boolean).length,
       duplicateCloses: 0,
       rpcReachable: true,
     };
@@ -174,6 +176,7 @@ export async function verifyBatchHashesOnChain(batchIds: string[]): Promise<{
       chainId: HSK_MAINNET_CHAIN_ID,
       contractAddress,
       onChainChecked: 0,
+      onChainRecorded: 0,
       duplicateCloses: 0,
       rpcReachable: false,
     };

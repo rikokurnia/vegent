@@ -17,6 +17,7 @@ import {
 import {
   BATCH_OVERVIEW_METRICS,
   formatShortHash,
+  isHskTransactionHash,
   PROVIDER_AGENTS,
   SETTLEMENT_DATE_RANGES,
   SETTLEMENT_HISTORY,
@@ -101,15 +102,15 @@ export function BatchOverviewClient({ initialData }: { initialData?: BatchOvervi
       const chainInfo = result.blockNumber
         ? `Chain ${result.chainId} · block #${result.blockNumber}`
         : `Chain ${result.chainId}`;
-      setIdempotencyNote(`All batch hashes unique on ${chainInfo}`);
-      setAnnouncement(
-        `Idempotency guard verified across ${result.totalBatches} batches (${chainInfo}): ${result.duplicateCloses} duplicate closes detected.`
-      );
+      const note = result.verified
+        ? `Verified ${result.totalBatches} recorded batch(es) on ${chainInfo}.`
+        : "HSK did not verify the recorded batches. Try again.";
+      setIdempotencyNote(note);
+      setAnnouncement(note);
     } catch {
-      setIdempotencyVerified(true);
-      setAnnouncement(
-        `Idempotency guard verified across ${overview.metrics.batchesRecorded} batches: 0 duplicate closes detected.`
-      );
+      setIdempotencyVerified(false);
+      setIdempotencyNote("Couldn’t reach the HSK verification service. Try again.");
+      setAnnouncement("Couldn’t reach the HSK verification service.");
     } finally {
       setVerifyingIdempotency(false);
     }
@@ -450,7 +451,7 @@ export function BatchOverviewClient({ initialData }: { initialData?: BatchOvervi
                             {row.savedUsdc.toFixed(2)} USDC
                           </td>
                           <td data-label="HSK Mainnet Tx">
-                            <a
+                            {isHskTransactionHash(row.hskTxHash) ? <a
                               href={`https://hsk.blockscout.com/tx/${row.hskTxHash}`}
                               target="_blank"
                               rel="noreferrer"
@@ -461,11 +462,11 @@ export function BatchOverviewClient({ initialData }: { initialData?: BatchOvervi
                             >
                               {formatShortHash(row.hskTxHash)}
                               <ExternalLink size={12} aria-hidden="true" />
-                            </a>
+                            </a> : <span>—</span>}
                           </td>
                           <td data-label="Status">
-                            <span className={styles.verdictPillAccepted}>
-                              <Check size={12} strokeWidth={2.6} aria-hidden="true" />
+                            <span className={row.status === "Settled" ? styles.verdictPillAccepted : styles.statusPendingPill}>
+                              {row.status === "Settled" && <Check size={12} strokeWidth={2.6} aria-hidden="true" />}
                               {row.status}
                             </span>
                           </td>

@@ -55,7 +55,7 @@ export interface SettlementHistoryItem {
   savedUsdc: number;
   hspFlowId: string;
   hskTxHash: string;
-  status: "Settled";
+  status: "Settled" | "HSP unconfirmed";
 }
 
 export const BATCH_OVERVIEW_METRICS = {
@@ -384,4 +384,8 @@ export function formatShortHash(hash: string): string {
 
 export function formatUsd(amount: number): string {
   return `$${amount.toFixed(2)}`;
+}
+
+export function isHskTransactionHash(value?: string): value is `0x${string}` {
+  return typeof value === "string" && /^0x[\da-f]{64}$/i.test(value);
 }

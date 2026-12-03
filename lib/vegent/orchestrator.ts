@@ -1,23 +1,44 @@
+import { randomUUID } from "node:crypto";
 import type { Policy, Provider, Reply } from "@/app/(dashboard)/agent/agent-data";
 import { auditBatchCalls } from "./auditor";
-import { PROVIDER_SELLERS } from "./config";
+import { getAgentSigner, PROVIDER_SELLERS } from "./config";
 import { executeHspSettlement } from "./hsp-client";
 import { computeBatchHash, recordBatchOnHskMainnet } from "./ledger-client";
 import { routeAgentChat } from "./llm-router";
 import { runMarketDataAgent, runWebResearchAgent } from "./providers";
-import { formatUtcPlus7Label, getLatestPendingBatch, mutateStore } from "./store";
+import { formatUtcPlus7Label, getBatchRecord, getLatestPendingBatch, mutateStore } from "./store";
 import type { ExtendedBatchRecord } from "./types";
 
 async function settleAuditedBatch(params: {
   batch: ExtendedBatchRecord;
   sellerAddress: `0x${string}`;
 }): Promise<ExtendedBatchRecord> {
+  if (params.batch.hspSettlement === "settled" || params.batch.hspStatus === "pending_confirmation") {
+    return params.batch;
+  }
+  if (!getAgentSigner().hasConfiguredPrivateKey) {
+    return { ...params.batch, hspStatus: "unavailable", hspStatusNote: "Live settlement requires a configured payment signer." };
+  }
+
   const hsp = await executeHspSettlement({
     batchId: params.batch.id,
     sellerAddress: params.sellerAddress,
     netAmountUsdc: params.batch.netPayableUsdc,
     acceptedCount: params.batch.receipts.filter((r) => r.verdict === "accepted").length,
   });
+
+  if (hsp.status !== "settled") {
+    const updated: ExtendedBatchRecord = {
+      ...params.batch,
+      hspStatus: hsp.status,
+      hspStatusNote: hsp.httpStatus === 403 && hsp.status === "ip_allowlist_pending"
+        ? "HSP QA returned HTTP 403. The deployment IP may need allowlisting. No payment was confirmed."
+        : hsp.message,
+      ...(hsp.status === "pending_confirmation" ? { hspFlowId: hsp.flowId, hspReceiptUrl: hsp.receiptUrl } : {}),
+    };
+    await mutateStore((store) => { store.batches[updated.id] = updated; });
+    return updated;
+  }
 
   const acceptedCount = params.batch.receipts.filter((r) => r.verdict === "accepted").length;
   const rejectedCount = params.batch.receipts.filter((r) => r.verdict === "rejected").length;
@@ -42,7 +63,6 @@ async function settleAuditedBatch(params: {
     hspStatus: hsp.status,
     hspStatusNote: hsp.message,
     hspReceiptUrl: hsp.receiptUrl,
-    eip3009Nonce: hsp.eip3009.nonce,
     hskMainnetRecord: ledger.status === "recorded_onchain" ? "settled" : "pending",
     hskTxHash: ledger.txHash,
     hskStatus: ledger.status,
@@ -74,7 +94,7 @@ async function settleAuditedBatch(params: {
           netPaidUsdc: updated.netPayableUsdc,
           savedUsdc: updated.savedUsdc,
           hspFlowId: hsp.flowId,
-          hskTxHash: ledger.txHash ?? ledger.batchHash,
+          hskTxHash: ledger.txHash ?? "",
           status: "Settled",
         });
       }
@@ -85,6 +105,15 @@ async function settleAuditedBatch(params: {
 }
 
 function buildSettlementReply(batch: ExtendedBatchRecord, acceptedCount: number, rejectedCount: number): Reply {
+  if (batch.hspSettlement !== "settled") {
+    return {
+      kind: "held",
+      batchId: batch.id,
+      output: batch.outputSummary,
+      text: batch.hspStatusNote ?? "This batch has not settled yet.",
+    };
+  }
+
   const hspNote = batch.hspStatusNote ? ` ${batch.hspStatusNote}` : "";
 
   const text =
@@ -163,7 +192,8 @@ export async function handleAgentChatTurn(params: {
     store.batchCounter += 1;
     const seq = String(store.batchCounter).padStart(3, "0");
     const prefix = params.provider === "marketdata" ? "marketdata-batch" : "research-batch";
-    const id = `${prefix}-${seq}`;
+    // Vercel instances can seed identical counters. Keep their chain hashes distinct.
+    const id = process.env.VERCEL ? `${prefix}-${randomUUID()}` : `${prefix}-${seq}`;
 
     const record: ExtendedBatchRecord = {
       id,
@@ -215,19 +245,9 @@ export async function runOrSettleBatchById(params: {
   batchId: string;
   liveMode: boolean;
 }): Promise<ExtendedBatchRecord | null> {
-  const existing = await mutateStore((store) => {
-    const normalized =
-      params.batchId === "marketdata"
-        ? "marketdata-batch-038"
-        : params.batchId === "web-research" || params.batchId === "research"
-          ? "research-batch-037"
-          : params.batchId;
-    return store.batches[normalized] ?? null;
-  });
+  const existing = await getBatchRecord(params.batchId);
+  if (!existing || !params.liveMode || existing.hspSettlement === "settled") return existing;
 
-  if (!existing) return null;
-
-  // If already settled and user clicks Run Disputed Batch in liveMode, run a fresh disputed audit on the existing receipts or settle pending batch
   const settled = await settleAuditedBatch({
     batch: existing,
     sellerAddress: PROVIDER_SELLERS[existing.providerId],

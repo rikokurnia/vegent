@@ -1,0 +1,934 @@
+{
+  "wallet": {
+    "address": "0x9060d0c99deAd85F02656aB40EC736e45ADe8f2e",
+    "balance": "44.32",
+    "perPayment": "5",
+    "perDay": "15",
+    "spentToday": "0.10"
+  },
+  "batches": {
+    "marketdata-batch-038": {
+      "id": "marketdata-batch-038",
+      "providerId": "marketdata",
+      "providerName": "MarketData Agent",
+      "providerSubtitle": "Live market prices",
+      "createdAt": "Nov 24, 2026 · 10:48 UTC+7",
+      "billedUsdc": 0.14,
+      "netPayableUsdc": 0.07,
+      "savedUsdc": 0.07,
+      "hspSettlement": "pending",
+      "hskMainnetRecord": "pending",
+      "receipts": [
+        {
+          "id": "r1",
+          "requestId": "req_8f3a9e2b",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "r2",
+          "requestId": "req_b1c4d99b",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "r3",
+          "requestId": "req_d2e67a11",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "r4",
+          "requestId": "req_fa5b320e",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "r5",
+          "requestId": "req_9180c7dd",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "r6",
+          "requestId": "req_4d9e1c22",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "r7",
+          "requestId": "req_7a6d11f0",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "r8",
+          "requestId": "req_b1c4d99b",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "rejected",
+          "reason": "Schema mismatch"
+        },
+        {
+          "id": "r9",
+          "requestId": "req_d2e67a11",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "rejected",
+          "reason": "Duplicate call"
+        },
+        {
+          "id": "r10",
+          "requestId": "req_c8f5e770",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.05,
+          "verdict": "rejected",
+          "reason": "Price exceeded"
+        }
+      ],
+      "batchHash": "0xd8984c0fe831b4d275da3615c54c9bb675483b45c9c5f1c384957f78d38524c5"
+    },
+    "research-batch-037": {
+      "id": "research-batch-037",
+      "providerId": "web-research",
+      "providerName": "Web Research Agent",
+      "providerSubtitle": "Structured web research",
+      "createdAt": "Nov 24, 2026 · 09:42 UTC+7",
+      "billedUsdc": 0.22,
+      "netPayableUsdc": 0.16,
+      "savedUsdc": 0.06,
+      "hspSettlement": "settled",
+      "hspFlowId": "hsp_qa_7b29e410",
+      "hskMainnetRecord": "settled",
+      "hskTxHash": "0x91e4b8c3f21a09447d2a1b6e4402d917e8838c2a",
+      "receipts": [
+        {
+          "id": "w1",
+          "requestId": "req_3a19c4d0",
+          "tool": "search_sources (HSK)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "w2",
+          "requestId": "req_5c82e11a",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "w3",
+          "requestId": "req_7f04b82c",
+          "tool": "verify_endpoint (A2A)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "w4",
+          "requestId": "req_9a61d205",
+          "tool": "summarize_brief (EIP-3009)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "w5",
+          "requestId": "req_b420f918",
+          "tool": "search_sources (Blockscout)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "w6",
+          "requestId": "req_d813a64e",
+          "tool": "extract_citations (USDC)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "w7",
+          "requestId": "req_e295c07b",
+          "tool": "verify_endpoint (MCP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "w8",
+          "requestId": "req_f147b392",
+          "tool": "summarize_brief (Chain 177)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "w9",
+          "requestId": "req_5c82e11a",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "rejected",
+          "reason": "Duplicate call"
+        },
+        {
+          "id": "w10",
+          "requestId": "req_a904e55f",
+          "tool": "search_sources (HSK)",
+          "quotedPrice": 0.04,
+          "verdict": "rejected",
+          "reason": "Price exceeded"
+        }
+      ],
+      "batchHash": "0x2c102b8395f48682864d9c39e43906f18aa808ac6289da493e75c5315d9512a3"
+    },
+    "marketdata-batch-036": {
+      "id": "marketdata-batch-036",
+      "providerId": "marketdata",
+      "providerName": "MarketData Agent",
+      "providerSubtitle": "Live market prices",
+      "createdAt": "Nov 22, 2026 · 18:15 UTC+7",
+      "billedUsdc": 0.18,
+      "netPayableUsdc": 0.12,
+      "savedUsdc": 0.06,
+      "hspSettlement": "settled",
+      "hspFlowId": "hsp_qa_54c19a03",
+      "hskMainnetRecord": "settled",
+      "hskTxHash": "0x44f0a21c8e7b19488c12f4a90233b719d4117e91",
+      "receipts": [
+        {
+          "id": "m36-1",
+          "requestId": "req_11a8b2c0",
+          "tool": "get_price (HSK)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-2",
+          "requestId": "req_22b9c3d1",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-3",
+          "requestId": "req_33c0d4e2",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-4",
+          "requestId": "req_44d1e5f3",
+          "tool": "get_spread (HSK/USDT)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-5",
+          "requestId": "req_55e2f6a4",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-6",
+          "requestId": "req_66f3a7b5",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-7",
+          "requestId": "req_77a4b8c6",
+          "tool": "get_price (HSK)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-8",
+          "requestId": "req_88b5c9d7",
+          "tool": "get_spread (BTC/USDC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-9",
+          "requestId": "req_99c6d0e8",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-10",
+          "requestId": "req_00d7e1f9",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-11",
+          "requestId": "req_12e8f2a0",
+          "tool": "get_price (HSK)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-12",
+          "requestId": "req_23f9a3b1",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "m36-13",
+          "requestId": "req_34a0b4c2",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.05,
+          "verdict": "rejected",
+          "reason": "Price exceeded"
+        },
+        {
+          "id": "m36-14",
+          "requestId": "req_45b1c5d3",
+          "tool": "get_spread (HSK/USDT)",
+          "quotedPrice": 0.01,
+          "verdict": "rejected",
+          "reason": "Schema mismatch"
+        }
+      ],
+      "batchHash": "0xc3a4c87dad371ea676c1dffb6bd482292794cc15cafc733a38aca292635753b0"
+    },
+    "research-batch-035": {
+      "id": "research-batch-035",
+      "providerId": "web-research",
+      "providerName": "Web Research Agent",
+      "providerSubtitle": "Structured web research",
+      "createdAt": "Nov 19, 2026 · 14:08 UTC+7",
+      "billedUsdc": 0.22,
+      "netPayableUsdc": 0.18,
+      "savedUsdc": 0.04,
+      "hspSettlement": "settled",
+      "hspFlowId": "hsp_qa_38d0c772",
+      "hskMainnetRecord": "settled",
+      "hskTxHash": "0x82b7105e3a9d6104fa93c210e7741b88a0925c4f",
+      "batchHash": "0x1119475c124edf21631607d519928aa7bd796108cfafa741d8989e2155ba9e54",
+      "receipts": [
+        {
+          "id": "research-batch-035-a-1",
+          "requestId": "req_03510a0",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-035-a-2",
+          "requestId": "req_03511a1",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-035-a-3",
+          "requestId": "req_03512a2",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-035-a-4",
+          "requestId": "req_03513a3",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-035-a-5",
+          "requestId": "req_03514a4",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-035-a-6",
+          "requestId": "req_03515a5",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-035-a-7",
+          "requestId": "req_03516a6",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-035-a-8",
+          "requestId": "req_03517a7",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-035-a-9",
+          "requestId": "req_03518a8",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-035-r-1",
+          "requestId": "req_03510a0",
+          "tool": "search_sources (HSK)",
+          "quotedPrice": 0.02,
+          "verdict": "rejected",
+          "reason": "Duplicate call"
+        }
+      ]
+    },
+    "marketdata-batch-034": {
+      "id": "marketdata-batch-034",
+      "providerId": "marketdata",
+      "providerName": "MarketData Agent",
+      "providerSubtitle": "Live market prices",
+      "createdAt": "Nov 12, 2026 · 11:27 UTC+7",
+      "billedUsdc": 0.24,
+      "netPayableUsdc": 0.15,
+      "savedUsdc": 0.09,
+      "hspSettlement": "settled",
+      "hspFlowId": "hsp_qa_19a84f55",
+      "hskMainnetRecord": "settled",
+      "hskTxHash": "0x3c91d480b2f76a1903de81a24f509c7e22146a0d",
+      "batchHash": "0x2b86ec368cabedfd8b72f9a0295112c2acb14d023bf35ffafead0e8ffad39586",
+      "receipts": [
+        {
+          "id": "marketdata-batch-034-a-1",
+          "requestId": "req_03410a0",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-2",
+          "requestId": "req_03411a1",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-3",
+          "requestId": "req_03412a2",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-4",
+          "requestId": "req_03413a3",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-5",
+          "requestId": "req_03414a4",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-6",
+          "requestId": "req_03415a5",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-7",
+          "requestId": "req_03416a6",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-8",
+          "requestId": "req_03417a7",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-9",
+          "requestId": "req_03418a8",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-10",
+          "requestId": "req_03419a9",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-11",
+          "requestId": "req_03420a10",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-12",
+          "requestId": "req_03421a11",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-13",
+          "requestId": "req_03422a12",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-14",
+          "requestId": "req_03423a13",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-a-15",
+          "requestId": "req_03424a14",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-034-r-1",
+          "requestId": "req_03410a0",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "rejected",
+          "reason": "Duplicate call"
+        },
+        {
+          "id": "marketdata-batch-034-r-2",
+          "requestId": "req_03491f",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.07,
+          "verdict": "rejected",
+          "reason": "Schema mismatch"
+        },
+        {
+          "id": "marketdata-batch-034-r-3",
+          "requestId": "req_03492f",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.07,
+          "verdict": "rejected",
+          "reason": "Price exceeded"
+        }
+      ]
+    },
+    "marketdata-batch-033": {
+      "id": "marketdata-batch-033",
+      "providerId": "marketdata",
+      "providerName": "MarketData Agent",
+      "providerSubtitle": "Live market prices",
+      "createdAt": "Nov 05, 2026 · 16:50 UTC+7",
+      "billedUsdc": 0.15,
+      "netPayableUsdc": 0.1,
+      "savedUsdc": 0.05,
+      "hspSettlement": "settled",
+      "hspFlowId": "hsp_qa_07e31b29",
+      "hskMainnetRecord": "settled",
+      "hskTxHash": "0x6a09e24c71d85b3391af40c82e61d73b85902f14",
+      "batchHash": "0xa459fd18fdee62531aabac2dc08c09f07080fe7c85d09bb49f7b10acb1d879ef",
+      "receipts": [
+        {
+          "id": "marketdata-batch-033-a-1",
+          "requestId": "req_03310a0",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-a-2",
+          "requestId": "req_03311a1",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-a-3",
+          "requestId": "req_03312a2",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-a-4",
+          "requestId": "req_03313a3",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-a-5",
+          "requestId": "req_03314a4",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-a-6",
+          "requestId": "req_03315a5",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-a-7",
+          "requestId": "req_03316a6",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-a-8",
+          "requestId": "req_03317a7",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-a-9",
+          "requestId": "req_03318a8",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-a-10",
+          "requestId": "req_03319a9",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "marketdata-batch-033-r-1",
+          "requestId": "req_03310a0",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "rejected",
+          "reason": "Duplicate call"
+        }
+      ]
+    },
+    "research-batch-030": {
+      "id": "research-batch-030",
+      "providerId": "web-research",
+      "providerName": "Web Research Agent",
+      "providerSubtitle": "Structured web research",
+      "createdAt": "Oct 27, 2026 · 13:04 UTC+7",
+      "billedUsdc": 0.23,
+      "netPayableUsdc": 0.16,
+      "savedUsdc": 0.07,
+      "hspSettlement": "settled",
+      "hspFlowId": "hsp_qa_91c22d84",
+      "hskMainnetRecord": "settled",
+      "hskTxHash": "0x1d48a77b9c302e5581bd09f34a62c810e9473b22",
+      "batchHash": "0x43084febb18e1d8475f247bbb3d94b2824ac79ef01bc7e85d2db6d860d4ba1da",
+      "receipts": [
+        {
+          "id": "research-batch-030-a-1",
+          "requestId": "req_03010a0",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-030-a-2",
+          "requestId": "req_03011a1",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-030-a-3",
+          "requestId": "req_03012a2",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-030-a-4",
+          "requestId": "req_03013a3",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-030-a-5",
+          "requestId": "req_03014a4",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-030-a-6",
+          "requestId": "req_03015a5",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-030-a-7",
+          "requestId": "req_03016a6",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-030-a-8",
+          "requestId": "req_03017a7",
+          "tool": "extract_citations (HSP)",
+          "quotedPrice": 0.02,
+          "verdict": "accepted"
+        },
+        {
+          "id": "research-batch-030-r-1",
+          "requestId": "req_03010a0",
+          "tool": "search_sources (HSK)",
+          "quotedPrice": 0.02,
+          "verdict": "rejected",
+          "reason": "Duplicate call"
+        },
+        {
+          "id": "research-batch-030-r-2",
+          "requestId": "req_03091f",
+          "tool": "search_sources (HSK)",
+          "quotedPrice": 0.05,
+          "verdict": "rejected",
+          "reason": "Schema mismatch"
+        }
+      ]
+    },
+    "marketdata-batch-039": {
+      "id": "marketdata-batch-039",
+      "providerId": "marketdata",
+      "providerName": "MarketData Agent",
+      "providerSubtitle": "Live market prices",
+      "createdAt": "Dec 3, 2026 · 07:33 UTC+7",
+      "billedUsdc": 0.1,
+      "netPayableUsdc": 0.1,
+      "savedUsdc": 0,
+      "receipts": [
+        {
+          "id": "call-1",
+          "requestId": "req_dd179347",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "call-2",
+          "requestId": "req_e5827762",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "call-3",
+          "requestId": "req_8d4403ef",
+          "tool": "get_price (HSK)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "call-4",
+          "requestId": "req_fae6aea8",
+          "tool": "get_spread (HSK/USDT)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "call-5",
+          "requestId": "req_8cc783f6",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "call-6",
+          "requestId": "req_f44f5194",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "call-7",
+          "requestId": "req_59d32db5",
+          "tool": "get_price (HSK)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "call-8",
+          "requestId": "req_f7bac0f6",
+          "tool": "get_spread (HSK/USDT)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "call-9",
+          "requestId": "req_a1d9ad77",
+          "tool": "get_price (BTC)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        },
+        {
+          "id": "call-10",
+          "requestId": "req_54feed30",
+          "tool": "get_price (ETH)",
+          "quotedPrice": 0.01,
+          "verdict": "accepted"
+        }
+      ],
+      "hspSettlement": "pending",
+      "hskMainnetRecord": "settled",
+      "batchHash": "0x996f3ddaf7ac07cad3218f70be32b90d203ab91b44f84b0cf4dc3df8e05a0bcb",
+      "outputSummary": "Live quotes (CoinGecko + Binance) · BTC $59,216.82 · ETH $1,657.13 · HSK $0.6200 (0.08% spread)",
+      "holdReasons": [],
+      "hspFlowId": "938671c1-cd8a-4a2f-9117-521bf47ab595",
+      "hspStatus": "pending_confirmation",
+      "hspStatusNote": "HSP QA returned payment-submitted. Final payment confirmation is pending.",
+      "hspReceiptUrl": "https://merchant-qa.hashkeymerchant.com/checkout/938671c1-cd8a-4a2f-9117-521bf47ab595",
+      "hskTxHash": "0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539",
+      "hskStatus": "recorded_onchain",
+      "hskStatusNote": "Recorded on HSK Mainnet (0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539)."
+    }
+  },
+  "history": [
+    {
+      "batchId": "marketdata-batch-039",
+      "providerId": "marketdata",
+      "providerName": "MarketData Agent",
+      "dateLabel": "Dec 3, 2026 · 07:34",
+      "isoDate": "2026-12-03",
+      "dateRangeBucket": "nov-dec",
+      "acceptedCount": 10,
+      "rejectedCount": 0,
+      "netPaidUsdc": 0.1,
+      "savedUsdc": 0,
+      "hspFlowId": "938671c1-cd8a-4a2f-9117-521bf47ab595",
+      "hskTxHash": "0x0649e672577ebfdbccb6e293cd2222d8e7b25350e73b27a401eda2060be8e539",
+      "status": "HSP unconfirmed"
+    },
+    {
+      "batchId": "research-batch-037",
+      "providerId": "web-research",
+      "providerName": "Web Research Agent",
+      "dateLabel": "Nov 24, 2026 · 09:42",
+      "isoDate": "2026-11-24",
+      "dateRangeBucket": "late-nov",
+      "acceptedCount": 8,
+      "rejectedCount": 2,
+      "netPaidUsdc": 0.16,
+      "savedUsdc": 0.06,
+      "hspFlowId": "hsp_qa_7b29e410",
+      "hskTxHash": "0x91e4b8c3f21a09447d2a1b6e4402d917e8838c2a",
+      "status": "Settled"
+    },
+    {
+      "batchId": "marketdata-batch-036",
+      "providerId": "marketdata",
+      "providerName": "MarketData Agent",
+      "dateLabel": "Nov 22, 2026 · 18:15",
+      "isoDate": "2026-11-22",
+      "dateRangeBucket": "late-nov",
+      "acceptedCount": 12,
+      "rejectedCount": 2,
+      "netPaidUsdc": 0.12,
+      "savedUsdc": 0.06,
+      "hspFlowId": "hsp_qa_54c19a03",
+      "hskTxHash": "0x44f0a21c8e7b19488c12f4a90233b719d4117e91",
+      "status": "Settled"
+    },
+    {
+      "batchId": "research-batch-035",
+      "providerId": "web-research",
+      "providerName": "Web Research Agent",
+      "dateLabel": "Nov 19, 2026 · 14:08",
+      "isoDate": "2026-11-19",
+      "dateRangeBucket": "late-nov",
+      "acceptedCount": 9,
+      "rejectedCount": 1,
+      "netPaidUsdc": 0.18,
+      "savedUsdc": 0.04,
+      "hspFlowId": "hsp_qa_38d0c772",
+      "hskTxHash": "0x82b7105e3a9d6104fa93c210e7741b88a0925c4f",
+      "status": "Settled"
+    },
+    {
+      "batchId": "marketdata-batch-034",
+      "providerId": "marketdata",
+      "providerName": "MarketData Agent",
+      "dateLabel": "Nov 12, 2026 · 11:27",
+      "isoDate": "2026-11-12",
+      "dateRangeBucket": "nov-dec",
+      "acceptedCount": 15,
+      "rejectedCount": 3,
+      "netPaidUsdc": 0.15,
+      "savedUsdc": 0.09,
+      "hspFlowId": "hsp_qa_19a84f55",
+      "hskTxHash": "0x3c91d480b2f76a1903de81a24f509c7e22146a0d",
+      "status": "Settled"
+    },
+    {
+      "batchId": "marketdata-batch-033",
+      "providerId": "marketdata",
+      "providerName": "MarketData Agent",
+      "dateLabel": "Nov 05, 2026 · 16:50",
+      "isoDate": "2026-11-05",
+      "dateRangeBucket": "nov-dec",
+      "acceptedCount": 10,
+      "rejectedCount": 1,
+      "netPaidUsdc": 0.1,
+      "savedUsdc": 0.05,
+      "hspFlowId": "hsp_qa_07e31b29",
+      "hskTxHash": "0x6a09e24c71d85b3391af40c82e61d73b85902f14",
+      "status": "Settled"
+    },
+    {
+      "batchId": "research-batch-030",
+      "providerId": "web-research",
+      "providerName": "Web Research Agent",
+      "dateLabel": "Oct 27, 2026 · 13:04",
+      "isoDate": "2026-10-27",
+      "dateRangeBucket": "oct",
+      "acceptedCount": 8,
+      "rejectedCount": 2,
+      "netPaidUsdc": 0.16,
+      "savedUsdc": 0.07,
+      "hspFlowId": "hsp_qa_91c22d84",
+      "hskTxHash": "0x1d48a77b9c302e5581bd09f34a62c810e9473b22",
+      "status": "Settled"
+    }
+  ],
+  "batchCounter": 39,
+  "updatedAt": "2026-12-03T00:34:02.066Z",
+  "lastPolicy": {
+    "maxUnitPrice": "0.01",
+    "maxUnitPriceEnabled": true,
+    "strictSchema": true,
+    "deduplicate": true,
+    "autoSettleLimit": "1.00",
+    "autoSettleEnabled": true
+  }
+}

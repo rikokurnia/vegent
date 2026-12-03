@@ -14,8 +14,10 @@ import {
 } from "lucide-react";
 import {
   formatShortHash,
+  isHskTransactionHash,
   formatUsd,
 } from "@/lib/batch-data";
+import { proofLink } from "@/app/(dashboard)/agent/agent-data";
 import type { ExtendedBatchRecord } from "@/lib/vegent/types";
 import { VegentWingMark } from "./batch-decor";
 import styles from "./batch.module.css";
@@ -29,7 +31,9 @@ interface BatchDetailsClientProps {
 export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
   const [batch, setBatch] = useState<ExtendedBatchRecord>(initialBatch);
   const [liveMode, setLiveMode] = useState(true);
+  const [auditMessage, setAuditMessage] = useState("");
   const [filter, setFilter] = useState<ReceiptFilter>("all");
+  const hspOrderLink = proofLink(batch.hspReceiptUrl);
   const [isRunning, setIsRunning] = useState(false);
   const [announcement, setAnnouncement] = useState("");
 
@@ -65,15 +69,13 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
       if (!response.ok) throw new Error();
       const updated = (await response.json()) as ExtendedBatchRecord;
       setBatch(updated);
-      setAnnouncement(
-        `Disputed batch audited: ${acceptedCount} calls accepted (${updated.netPayableUsdc.toFixed(
-          2
-        )} USDC settled via HSP), ${rejectedCount} bad charges rejected (${updated.savedUsdc.toFixed(
-          2
-        )} USDC saved).`
-      );
+      setAuditMessage(liveMode
+        ? updated.hspStatusNote ?? (updated.hspSettlement === "settled"
+          ? "The batch is settled."
+          : "The batch is pending settlement.")
+        : `Replay: ${acceptedCount} accepted, ${rejectedCount} rejected. No payment submitted.`);
     } catch {
-      setAnnouncement("Failed to execute batch audit. Check server logs.");
+      setAuditMessage("Couldn’t run the batch audit. Try again.");
     } finally {
       setIsRunning(false);
     }
@@ -81,6 +83,7 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
 
   function handleResetDemoBatch() {
     setBatch(initialBatch);
+    setAuditMessage("");
     setFilter("all");
     setAnnouncement("Batch reset to pre-settlement audit state.");
   }
@@ -158,16 +161,9 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
         </div>
       </header>
 
-      {wasMutatedFromInitial && (
+      {auditMessage && (
         <div className={styles.auditNoticeBanner} role="status">
-          <span>
-            Deterministic audit complete ({liveMode ? "Live HSP QA" : "Replay mode"}):{" "}
-            {rejectedCount} anomalies rejected, {batch.netPayableUsdc.toFixed(2)} USDC processed.
-            {batch.hspStatus === "ip_allowlist_pending"
-              ? " HSP QA MCP returned HTTP 403 (pending IP allowlist); EIP-3009 signed locally."
-              : ""}
-            {batch.hskStatusNote ? ` ${batch.hskStatusNote}` : ""}
-          </span>
+          <span>{auditMessage}{wasMutatedFromInitial && batch.hskStatusNote ? ` ${batch.hskStatusNote}` : ""}</span>
           <button
             type="button"
             onClick={handleResetDemoBatch}
@@ -385,20 +381,15 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
             <div className={styles.settlementItem}>
               <Layers3 size={18} strokeWidth={1.9} color="#3a4b73" aria-hidden="true" />
               <span className={styles.settlementLabel}>HSP QA settlement</span>
-              {batch.hspSettlement === "settled" ? (
-                <>
-                  <span className={styles.statusSettledPill}>
-                    <Check size={12} strokeWidth={2.7} aria-hidden="true" />
-                    Settled
-                  </span>
-                  {batch.hspFlowId && (
-                    <span className={`${styles.monoCell} ${styles.flowIdText}`}>
-                      {batch.hspFlowId}
-                    </span>
-                  )}
-                </>
-              ) : (
-                <span className={styles.statusPendingPill}>Pending</span>
+              <span className={batch.hspSettlement === "settled" ? styles.statusSettledPill : styles.statusPendingPill}>
+                {batch.hspSettlement === "settled" ? "Settled" : batch.hspStatus === "pending_confirmation" ? "Awaiting confirmation" : "Pending"}
+              </span>
+              {hspOrderLink ? (
+                <a href={hspOrderLink} target="_blank" rel="noreferrer" className={styles.explorerLink}>
+                  HSP QA order <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              ) : batch.hspFlowId && (
+                <span className={`${styles.monoCell} ${styles.flowIdText}`}>{batch.hspFlowId}</span>
               )}
             </div>
 
@@ -411,9 +402,9 @@ export function BatchDetailsClient({ initialBatch }: BatchDetailsClientProps) {
                 <>
                   <span className={styles.statusSettledPill}>
                     <Check size={12} strokeWidth={2.7} aria-hidden="true" />
-                    Recorded
+                    {isHskTransactionHash(batch.hskTxHash) ? "Recorded" : "Sample record"}
                   </span>
-                  {batch.hskTxHash && (
+                  {isHskTransactionHash(batch.hskTxHash) && (
                     <a
                       href={`https://hsk.blockscout.com/tx/${batch.hskTxHash}`}
                       target="_blank"

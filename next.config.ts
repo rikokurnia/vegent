@@ -7,6 +7,7 @@ dns.setDefaultResultOrder("ipv4first");
 const config: NextConfig = {
   turbopack: { root: process.cwd() },
   outputFileTracingRoot: process.cwd(),
+  outputFileTracingIncludes: { "/*": ["./data/vegent-store.json"] },
 };
 
 export default config;

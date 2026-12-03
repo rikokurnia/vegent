@@ -39,7 +39,7 @@ export interface AuditSummary {
   holdReasons: string[];
 }
 
-export type HspSettlementStatus = "settled" | "ip_allowlist_pending" | "unavailable";
+export type HspSettlementStatus = "settled" | "ip_allowlist_pending" | "pending_confirmation" | "unavailable";
 
 export interface Eip3009Authorization {
   from: `0x${string}`;
@@ -85,7 +85,6 @@ export interface ExtendedBatchRecord extends BatchAuditRecord {
   hspReceiptUrl?: string;
   hskStatus?: HskLedgerStatus;
   hskStatusNote?: string;
-  eip3009Nonce?: string;
 }
 
 export interface VegentWalletState {

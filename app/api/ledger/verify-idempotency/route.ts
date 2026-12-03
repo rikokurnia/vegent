@@ -1,27 +1,30 @@
 import { NextResponse } from "next/server";
 import { verifyBatchHashesOnChain } from "@/lib/vegent/ledger-client";
+import { isHskTransactionHash } from "@/lib/batch-data";
 import { readStore } from "@/lib/vegent/store";
 
 export const dynamic = "force-dynamic";
 
 async function verifyIdempotency() {
   const store = await readStore();
-  const settledIds = store.history.map((item) => item.batchId);
+  const settledIds = store.history.filter((item) => isHskTransactionHash(item.hskTxHash)).map((item) => item.batchId);
   const uniqueCount = new Set(settledIds).size;
   const localDuplicates = settledIds.length - uniqueCount;
 
   const chainCheck = await verifyBatchHashesOnChain(settledIds);
 
   return {
-    verified: localDuplicates === 0 && chainCheck.duplicateCloses === 0,
-    totalBatches: Math.max(38, store.history.length + 32),
-    uniqueBatchHashes: Math.max(38, uniqueCount + 32),
+    verified: chainCheck.rpcReachable && chainCheck.chainId === 177 && settledIds.length > 0 &&
+      localDuplicates === 0 && chainCheck.onChainRecorded === settledIds.length,
+    totalBatches: settledIds.length,
+    uniqueBatchHashes: uniqueCount,
     duplicateCloses: localDuplicates + chainCheck.duplicateCloses,
     chainId: chainCheck.chainId,
     blockNumber: chainCheck.blockNumber,
     rpcReachable: chainCheck.rpcReachable,
     contractAddress: chainCheck.contractAddress,
     onChainChecked: chainCheck.onChainChecked,
+    onChainRecorded: chainCheck.onChainRecorded,
   };
 }
 

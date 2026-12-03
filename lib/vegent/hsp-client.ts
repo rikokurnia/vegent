@@ -442,6 +442,7 @@ export async function executeHspSettlement(params: {
   });
   const fallbackFlowId = `hsp_qa_${fallbackEip3009.nonce.slice(2, 10)}`;
 
+  let submission: Pick<HspSettlementResult, "flowId" | "receiptUrl" | "eip3009"> | undefined;
   try {
     const session = new HspMcpSession();
     const init = await session.initialize();
@@ -562,7 +563,7 @@ export async function executeHspSettlement(params: {
 
     if (!prepared.ok) {
       return {
-        status: "unavailable",
+        status: prepared.status === 403 ? "ip_allowlist_pending" : "unavailable",
         httpStatus: prepared.status,
         flowId,
         receiptUrl: paymentUrl,
@@ -626,7 +627,7 @@ export async function executeHspSettlement(params: {
 
     if (!finalized.ok) {
       return {
-        status: "unavailable",
+        status: finalized.status === 403 ? "ip_allowlist_pending" : "unavailable",
         httpStatus: finalized.status,
         flowId,
         receiptUrl: paymentUrl,
@@ -641,6 +642,7 @@ export async function executeHspSettlement(params: {
         : JSON.stringify({ payment_mandate: finalized.data.payment_mandate ?? finalized.data });
 
     // 6. submit_payment
+    submission = { flowId, receiptUrl: paymentUrl, eip3009: signedEip3009 };
     const submitted = await session.callTool(
       "submit_payment",
       {
@@ -659,15 +661,19 @@ export async function executeHspSettlement(params: {
       7
     );
 
-    const queryStatus = queried.ok ? String(queried.data.status ?? "") : undefined;
+    const queryStatus = queried.ok ? String(queried.data.status ?? "").trim().toLowerCase() : "";
+    const confirmed = ["payment-safe", "payment-finalized", "finalized"].includes(queryStatus);
 
-    if (!submitted.ok) {
+    if (!confirmed) {
+      const blocked = (!submitted.ok && submitted.status === 403) || (!queried.ok && queried.status === 403);
       return {
-        status: "settled",
-        httpStatus: submitted.status,
+        status: "pending_confirmation",
+        httpStatus: blocked ? 403 : undefined,
         flowId,
         receiptUrl: paymentUrl,
-        message: `HSP QA order ${flowId} signed & finalized (${queryStatus || "payment-required"}; gateway submit: ${submitted.error}).`,
+        message: blocked
+          ? "HSP QA returned HTTP 403 during submission or status verification. Confirm the original order before retrying."
+          : "HSP QA has not confirmed this payment. Confirm the original order before retrying.",
         eip3009: signedEip3009,
       };
     }
@@ -677,12 +683,17 @@ export async function executeHspSettlement(params: {
       httpStatus: 200,
       flowId,
       receiptUrl: paymentUrl,
-      message: `Settled ${amountStr} USDC via HSP QA MCP (${flowId}, status: ${
-        queryStatus || "payment-submitted"
-      }).`,
+      message: `Settled ${amountStr} USDC via HSP QA MCP (${flowId}, status: ${queryStatus}).`,
       eip3009: signedEip3009,
     };
   } catch (err) {
+    if (submission) {
+      return {
+        ...submission,
+        status: "pending_confirmation",
+        message: "HSP QA did not confirm this submission. Confirm the original order before retrying.",
+      };
+    }
     return {
       status: "unavailable",
       flowId: fallbackFlowId,

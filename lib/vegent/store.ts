@@ -1,4 +1,7 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
+import { access, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { constants } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import {
   BATCH_RECORDS,
@@ -12,7 +15,14 @@ import { getAgentSigner } from "./config";
 import { computeBatchHash } from "./ledger-client";
 import type { ExtendedBatchRecord, VegentStore, VegentWalletState } from "./types";
 
-const STORE_PATH = path.join(process.cwd(), "data", "vegent-store.json");
+const SEED_PATH = path.join(process.cwd(), "data", "vegent-store.json");
+const RUNTIME_PATH = path.join(tmpdir(), "vegent-store.json");
+let useRuntimeStore = process.env.VERCEL === "1";
+
+function isReadOnlyPath(error: unknown) {
+  const code = (error as NodeJS.ErrnoException | null)?.code;
+  return code === "EROFS" || code === "EACCES" || code === "EPERM";
+}
 
 const BATCH_ALIASES: Record<string, string> = {
   marketdata: "marketdata-batch-038",
@@ -97,27 +107,57 @@ function buildInitialStore(): VegentStore {
 
 let writeLock: Promise<void> = Promise.resolve();
 
-async function persistStore(store: VegentStore): Promise<void> {
+async function writeStoreAt(file: string, store: VegentStore) {
+  await mkdir(path.dirname(file), { recursive: true });
+  const temporaryPath = `${file}.${randomUUID()}.tmp`;
+  try {
+    await writeFile(temporaryPath, JSON.stringify(store, null, 2), "utf8");
+    await rename(temporaryPath, file);
+  } finally {
+    await rm(temporaryPath, { force: true });
+  }
+}
+
+async function persistStore(store: VegentStore) {
   store.updatedAt = new Date().toISOString();
-  await mkdir(path.dirname(STORE_PATH), { recursive: true });
-  await writeFile(STORE_PATH, JSON.stringify(store, null, 2), "utf8");
+  if (!useRuntimeStore) {
+    try {
+      await writeStoreAt(SEED_PATH, store);
+      return;
+    } catch (error) {
+      if (!isReadOnlyPath(error)) throw error;
+      useRuntimeStore = true;
+    }
+  }
+  await writeStoreAt(RUNTIME_PATH, store);
+}
+
+async function readStoreAt(file: string): Promise<VegentStore | undefined> {
+  try {
+    const store = JSON.parse(await readFile(file, "utf8")) as VegentStore;
+    if (store?.batches && Array.isArray(store.history) && store.wallet) return store;
+  } catch (error) {
+    if (!(error instanceof SyntaxError) && (error as NodeJS.ErrnoException).code !== "ENOENT") {
+      throw error;
+    }
+  }
 }
 
 export async function readStore(): Promise<VegentStore> {
-  try {
-    const raw = await readFile(STORE_PATH, "utf8");
-    const parsed = JSON.parse(raw) as VegentStore;
-    if (parsed && parsed.batches && Array.isArray(parsed.history) && parsed.wallet) {
-      const { displayAddress } = getAgentSigner();
-      parsed.wallet.address = displayAddress;
-      return parsed;
+  if (!useRuntimeStore) {
+    try {
+      await access(path.dirname(SEED_PATH), constants.W_OK);
+    } catch (error) {
+      if (isReadOnlyPath(error)) useRuntimeStore = true;
     }
-  } catch {
-    // Seed initial store on first access
   }
-  const initial = buildInitialStore();
-  await persistStore(initial);
-  return initial;
+  const runtime = useRuntimeStore ? await readStoreAt(RUNTIME_PATH) : undefined;
+  const store = runtime ?? await readStoreAt(SEED_PATH) ?? buildInitialStore();
+  const signer = getAgentSigner();
+  if (signer.hasConfiguredPrivateKey || /^0x[\da-f]{40}$/i.test(process.env.VEGENT_AGENT_WALLET_ADDRESS?.trim() ?? "")) {
+    store.wallet.address = signer.displayAddress;
+  }
+  return store;
 }
 
 export async function mutateStore<T>(fn: (store: VegentStore) => Promise<T> | T): Promise<T> {
@@ -148,7 +188,7 @@ export async function getLatestPendingBatch(
 ): Promise<ExtendedBatchRecord | null> {
   const store = await readStore();
   const pending = Object.values(store.batches).filter(
-    (b) => b.hspSettlement === "pending" && (!providerId || b.providerId === providerId)
+    (b) => b.hspSettlement === "pending" && b.hspStatus !== "pending_confirmation" && (!providerId || b.providerId === providerId)
   );
   if (pending.length === 0) return null;
   return pending[pending.length - 1];
