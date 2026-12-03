@@ -41,6 +41,7 @@ async function settleAuditedBatch(params: {
     hspFlowId: hsp.flowId,
     hspStatus: hsp.status,
     hspStatusNote: hsp.message,
+    hspReceiptUrl: hsp.receiptUrl,
     eip3009Nonce: hsp.eip3009.nonce,
     hskMainnetRecord: ledger.status === "recorded_onchain" ? "settled" : "pending",
     hskTxHash: ledger.txHash,
@@ -84,10 +85,7 @@ async function settleAuditedBatch(params: {
 }
 
 function buildSettlementReply(batch: ExtendedBatchRecord, acceptedCount: number, rejectedCount: number): Reply {
-  const hspNote =
-    batch.hspStatus === "ip_allowlist_pending"
-      ? " HSP QA MCP returned HTTP 403 (pending IP allowlist); EIP-3009 authorization signed locally."
-      : "";
+  const hspNote = batch.hspStatusNote ? ` ${batch.hspStatusNote}` : "";
 
   const text =
     rejectedCount > 0
@@ -111,6 +109,7 @@ function buildSettlementReply(batch: ExtendedBatchRecord, acceptedCount: number,
       paid: batch.netPayableUsdc.toFixed(2),
       accepted: acceptedCount,
       rejected: rejectedCount,
+      ...(batch.hspReceiptUrl ? { hspReceiptUrl: batch.hspReceiptUrl } : {}),
       ...(batch.hskTxHash ? { hskProofUrl: `https://hsk.blockscout.com/tx/${batch.hskTxHash}` } : {}),
     },
   };
